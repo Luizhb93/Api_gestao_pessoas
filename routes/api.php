@@ -5,6 +5,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::post('/users', [UserController::class, 'store']);
-Route::get('/user', function (Request $request) {
-    return $request->user();
-});
+Route::put('/users/{user}', [UserController::class, 'update']);
+
+//Route::get('/user', function (Request $request) {return $request->user();});
