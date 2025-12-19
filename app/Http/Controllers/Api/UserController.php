@@ -5,11 +5,19 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreUserRequest;
 use App\Http\Requests\UpdateUserRequest;
+use App\Http\Requests\UserSearchRequest;
 use App\Models\User;
+use App\Services\UserService;
 use Symfony\Component\HttpFoundation\JsonResponse;
 
-class UserController extends Controller
-{
+class UserController extends Controller{
+    protected $userService;
+
+    public function __construct(UserService $userService)
+    {
+        $this->userService = $userService;
+    }
+    
     public function store(StoreUserRequest $request): JsonResponse{
         $user = User::create($request->validated());
 
@@ -21,10 +29,24 @@ class UserController extends Controller
     
     public function update(UpdateUserRequest $request, User $user): JsonResponse{
         $user->update($request->validated());
-        
+
         return response()->json([
             'message' => 'User updated successfully',
             'data' => $user->load('profile'),
+        ]);
+    }
+
+    public function index(UserSearchRequest $request){
+        $users = $this->userService->search($request->validated());
+
+        if ($users->isEmpty()) {
+            return response()->json([
+                'message' => 'No users found'
+            ], 404);
+        }
+
+        return response()->json([
+            'data' => $users
         ]);
     }
 }
