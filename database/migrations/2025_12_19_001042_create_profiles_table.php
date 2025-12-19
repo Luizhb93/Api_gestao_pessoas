@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('profiles', function (Blueprint $table) {
-            $table->increments('id');
+            $table->id();
             $table->string('profile_name', 60); 
             $table->boolean("is_active")->default(true);
             $table->timestamps();
