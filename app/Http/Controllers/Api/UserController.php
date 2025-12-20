@@ -11,6 +11,7 @@ use App\Services\UserService;
 use Symfony\Component\HttpFoundation\JsonResponse;
 
 class UserController extends Controller{
+    
     protected $userService;
 
     public function __construct(UserService $userService)
@@ -18,7 +19,8 @@ class UserController extends Controller{
         $this->userService = $userService;
     }
     
-    public function store(StoreUserRequest $request): JsonResponse{
+    public function store(StoreUserRequest $request): JsonResponse
+    {
         $user = User::create($request->validated());
 
         return response()->json([
@@ -27,7 +29,8 @@ class UserController extends Controller{
         ], 201);
     }
     
-    public function update(UpdateUserRequest $request, User $user): JsonResponse{
+    public function update(UpdateUserRequest $request, User $user): JsonResponse
+    {
         $user->update($request->validated());
 
         return response()->json([
@@ -36,7 +39,8 @@ class UserController extends Controller{
         ]);
     }
 
-    public function index(UserSearchRequest $request){
+    public function index(UserSearchRequest $request)
+    {
         $users = $this->userService->search($request->validated());
 
         if ($users->isEmpty()) {
@@ -49,4 +53,16 @@ class UserController extends Controller{
             'data' => $users
         ]);
     }
+
+    public function destroy($id): JsonResponse
+    {
+        $result = $this->userService->deleteById($id);
+
+        return response()->json([
+            'message' => $result['message']
+        ], $result['status']);
+    }
+    
 }
+
+
