@@ -24,4 +24,13 @@ class Addresse extends Model
     {
         return $this->belongsTo(Citie::class);
     }
+    
+    //Um endereço pode estar associado a muitos usuários
+    public function users()
+    {
+        return $this->belongsToMany(
+            User::class,
+            'user_addresses'
+        )->withTimestamps();
+    }
 }

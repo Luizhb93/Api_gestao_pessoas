@@ -24,8 +24,18 @@ class User extends Model
         'is_active',
     ];
 
+    //Um usuario possui um perfil
     public function profile()
     {
         return $this->belongsTo(Profile::class);
+    }
+
+    //Um usuário pode ter muitos endereços
+    public function addresses()
+    {
+        return $this->belongsToMany(
+            Addresse::class,
+            'user_addresses'
+        )->withTimestamps();
     }
 }
