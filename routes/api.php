@@ -8,5 +8,6 @@ Route::post('/users', [UserController::class, 'store']);
 Route::put('/users/{user}', [UserController::class, 'update']);
 Route::get('/users', [UserController::class, 'index']);
 Route::delete('/users/{user}', [UserController::class, 'destroy']);
+Route::get('/users/{user}', [UserController::class, 'show']);
 
 Route::post('/users/{user}/addresses',[AddressController::class, 'storeForUser']);

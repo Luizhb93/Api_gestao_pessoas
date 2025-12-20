@@ -24,7 +24,7 @@ class UserController extends Controller{
         $user = User::create($request->validated());
 
         return response()->json([
-            'message' => 'User created successfully',
+            'message' => 'Usuário criado com sucesso!',
             'data' => $user->load('profile'),
         ], 201);
     }
@@ -34,7 +34,7 @@ class UserController extends Controller{
         $user->update($request->validated());
 
         return response()->json([
-            'message' => 'User updated successfully',
+            'message' => 'Usuário atualizado com successo!',
             'data' => $user->load('profile'),
         ]);
     }
@@ -45,7 +45,8 @@ class UserController extends Controller{
 
         if ($users->isEmpty()) {
             return response()->json([
-                'message' => 'No users found'
+                'message' => 'Nenhum usuário encontrado com os filtros informados.',
+                'data' => []
             ], 404);
         }
 
@@ -61,6 +62,13 @@ class UserController extends Controller{
         return response()->json([
             'message' => $result['message']
         ], $result['status']);
+    }
+
+    public function show(User $user): JsonResponse
+    {
+        return response()->json([
+            'data'=> $user->load(['profile','addresses.city.state'])
+        ]);
     }
     
 }
