@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreUserRequest;
 use App\Http\Requests\UpdateUserRequest;
 use App\Http\Requests\UserSearchRequest;
+use App\Http\Resources\UserResource;
 use App\Models\User;
 use App\Services\UserService;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -67,7 +68,7 @@ class UserController extends Controller{
     public function show(User $user): JsonResponse
     {
         return response()->json([
-            'data'=> $user->load(['profile','addresses.city.state'])
+            'data'=> new UserResource($user->load(['profile', 'addresses.city.state']))
         ]);
     }
     
