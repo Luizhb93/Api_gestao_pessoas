@@ -51,9 +51,7 @@ class UserController extends Controller{
             ], 404);
         }
 
-        return response()->json([
-            'data' => $users
-        ]);
+        return UserResource::collection($users);
     }
 
     public function destroy($id): JsonResponse
