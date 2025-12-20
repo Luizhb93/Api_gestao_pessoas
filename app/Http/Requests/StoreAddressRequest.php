@@ -32,12 +32,14 @@ class StoreAddressRequest extends FormRequest
         ];
     }
 
+    //Sobrescreve o método messages para traduzir as mensagem de erros
     public function messages(): array
     {
         return [
-            'city_id.required'  => 'City is required.',
-            'city_id.exists'    => 'City not found.',
-            'zip_code.size'     => 'Zip code must have 8 characters.',
+            'city_id.required' => 'A cidade é obrigatória.',
+            'city_id.exists'   => 'A cidade selecionada é inválida ou não existe.',
+            'zip_code.size'    => 'O CEP deve conter exatamente 8 dígitos.',
+            'required'         => 'O campo :attribute é obrigatório.',
         ];
     }
 }

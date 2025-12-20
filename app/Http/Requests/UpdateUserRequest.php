@@ -35,4 +35,15 @@ class UpdateUserRequest extends FormRequest
             'is_active'  => 'boolean',
         ];
     }
+    
+    //Sobrescreve o método messages para traduzir as mensagem de erros
+    public function messages(): array
+    {
+        return [
+            'cpf.unique' => 'Este CPF já está sendo utilizado por outro usuário.',
+            'cpf.size'   => 'O CPF deve conter 11 dígitos.',
+            'required'   => 'O campo :attribute é obrigatório.',
+            'exists'     => 'O :attribute selecionado é inválido.',
+        ];
+    }
 }

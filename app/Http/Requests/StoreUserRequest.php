@@ -29,4 +29,15 @@ class StoreUserRequest extends FormRequest
             'is_active'  => 'boolean',
         ];
     }
+
+    //Sobrescreve o método messages para traduzir as mensagem de erros
+    public function messages(): array
+    {
+        return [
+            'cpf.unique' => 'Este CPF já está cadastrado.',
+            'email.unique' => 'Este endereço de e-mail já está sendo utilizado.',
+            'cpf.size' => 'O CPF deve conter exatamente 11 dígitos.',
+            'required' => 'O campo :attribute é obrigatório.',
+        ];
+    }
 }

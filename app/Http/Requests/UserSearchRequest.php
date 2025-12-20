@@ -29,4 +29,14 @@ class UserSearchRequest extends FormRequest
             'created_to' => 'nullable|date|after_or_equal:created_from',
         ];
     }
+
+    //Sobrescreve o método messages para traduzir as mensagem de erros
+    public function messages(): array
+    {
+        return [
+            'date' => 'O campo :attribute deve ser uma data válida.',
+            'after_or_equal' => 'A data final deve ser igual ou posterior à data inicial.',
+            'email' => 'O formato do e-mail é inválido.'
+        ];
+    }
 }
