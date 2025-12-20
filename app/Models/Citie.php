@@ -19,4 +19,10 @@ class Citie extends Model
     {
         return $this->belongsTo(State::class);
     }
+
+    // Uma cidade pode ter vários endereços
+    public function addresses()
+    {
+        return $this->hasMany(Addresse::class);
+    }
 }
