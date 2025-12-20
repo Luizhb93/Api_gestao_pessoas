@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 class Addresse extends Model
 {
     use HasFactory;
+     //Garatir o uso nome Addresse em inglês (Address -> Addresses)
+    protected $table = 'addresses';
 
     protected $fillable = [
         'city_id',
@@ -22,7 +24,7 @@ class Addresse extends Model
     // Um endereço pertence a uma cidade
     public function city()
     {
-        return $this->belongsTo(Citie::class);
+        return $this->belongsTo(Citie::class, 'city_id');
     }
     
     //Um endereço pode estar associado a muitos usuários
@@ -30,7 +32,9 @@ class Addresse extends Model
     {
         return $this->belongsToMany(
             User::class,
-            'user_addresses'
+            'user_addresses',
+            'address_id',
+            'user_id'
         )->withTimestamps();
     }
 }
