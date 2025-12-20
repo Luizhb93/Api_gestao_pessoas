@@ -10,4 +10,9 @@ class Profile extends Model
         'profile_name', 
         'is_active',
     ];
+
+    public function users()
+    {
+        return $this->hasMany(User::class);
+    }
 }

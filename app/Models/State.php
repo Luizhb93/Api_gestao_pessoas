@@ -12,4 +12,10 @@ class State extends Model
     protected $fillable = [
         'uf',
     ];
+
+    //Um estado possui varias cidades
+    public function cities()
+    {
+        return $this->hasMany(Citie::class);
+    }
 }
