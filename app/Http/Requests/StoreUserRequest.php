@@ -26,7 +26,7 @@ class StoreUserRequest extends FormRequest
             'cpf'        => 'required|string|size:11|unique:users,cpf',
             'email'      => 'required|email|max:150|unique:users,email',
             'profile_id' => 'required|exists:profiles,id',
-            'is_active'  => 'boolean',
+            'is_active'  => 'sometimes|boolean',
         ];
     }
 

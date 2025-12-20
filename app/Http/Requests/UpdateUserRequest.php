@@ -32,7 +32,7 @@ class UpdateUserRequest extends FormRequest
                 Rule::unique('users', 'cpf')->ignore($user->id),
             ],
             'profile_id' => 'required|exists:profiles,id',
-            'is_active'  => 'boolean',
+            'is_active'  => 'sometimes|boolean',
         ];
     }
     

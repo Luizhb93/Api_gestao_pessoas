@@ -15,6 +15,10 @@ class UserAddress extends Model
         'user_id',
         'address_id',
     ];
+
+    protected $attributes = [
+        'is_active' => true,
+    ];
     
     //Um vínculo pertence a um usuário 
     public function user()

@@ -24,6 +24,11 @@ class User extends Model
         'is_active',
     ];
 
+    // Define o valor padrão para novos objetos em memória
+    protected $attributes = [
+        'is_active' => true,
+    ];
+
     //Um usuario possui um perfil
     public function profile()
     {
