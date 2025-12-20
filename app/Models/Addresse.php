@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Addresse extends Model
 {
     use HasFactory;
-     //Garatir o uso nome Addresse em inglês (Address -> Addresses)
+    //Garatir o uso nome Addresse em inglês (Address -> Addresses)
     protected $table = 'addresses';
 
     protected $fillable = [
@@ -21,7 +21,7 @@ class Addresse extends Model
         'is_active',
     ];
 
-    // Um endereço pertence a uma cidade
+    //Um endereço pertence a uma cidade
     public function city()
     {
         return $this->belongsTo(Citie::class, 'city_id');

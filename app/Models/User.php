@@ -35,7 +35,9 @@ class User extends Model
     {
         return $this->belongsToMany(
             Addresse::class,
-            'user_addresses'
+            'user_addresses',
+            'user_id',
+            'address_id'
         )->withTimestamps();
     }
 }
