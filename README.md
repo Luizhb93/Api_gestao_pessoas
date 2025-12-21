@@ -5,7 +5,7 @@ Esta é uma API RESTful desenvolvida em Laravel 12 para o gerenciamento de usuá
 Para rodar este projeto, você precisa ter instalado:
 * PHP: 8.2 ou superior
 * Composer: v2.x
-* Banco de Dados: MySQL 8
+* Banco de Dados: MySQL 8.0
 * Ferramenta de API: Postman
 
 ## Como Rodar o Projeto em sua maquina local
@@ -50,8 +50,9 @@ Usuários (/api/users)
  *  GET /api/states/{id}/cities - Lista cidades de um estado específico
 
 
- ## Tecnologias 
+ ## Tecnologias Utilizadas
  
- * Framework: Laravel 12.x
- * Linguagem: PHP 8.2 ou superior
+ * Framework: Laravel 12.0
+ * Linguagem: PHP 8.4.1 
  * Banco de Dados: MySQL 8.0
+ * Gerenciador: composer 2.8.12
