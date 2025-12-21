@@ -21,7 +21,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $exceptions->render(function (ValidationException $e, $request) {
         if ($request->is('api/*')) 
-        {
+        {   
             return response()->json([
                 'message' => 'Os dados fornecidos são inválidos.',
                 'errors' => $e->errors(), 
@@ -32,11 +32,19 @@ return Application::configure(basePath: dirname(__DIR__))
         //Model não encontrado
         $exceptions->render(function (NotFoundHttpException $e, $request){
             if ($request->is('api/*'))
-            {
-                if ($e->getPrevious() instanceof ModelNotFoundException) 
-                {
+            {   
+                $previous = $e->getPrevious();
+                if ($previous instanceof ModelNotFoundException) {
+                    $modelClass = $previous->getModel();
+                    // Lógica para definir a mensagem baseada no Model
+                    $message = match($modelClass) {
+                        \App\Models\User::class => 'Usuário não encontrado.',
+                        \App\Models\Addresse::class => 'Endereço não encontrado.',
+                        default => 'Recurso não encontrado.'
+                    };
+
                     return response()->json([
-                        'message' => 'Usuário não encontrado.'
+                        'message' => $message
                     ], 404);
                 }
 
