@@ -40,12 +40,19 @@ A API estará disponível em: http://localhost:8000
 
 ## Endpoints Principais
 Usuários (/api/users)
- *  GET /api/users - Lista usuários (suporta filtros: name, cpf, created_from,created_to)
+ *  GET /api/users - - Lista usuários com paginação (10 por página) e ordenação por nome.
+    * Filtros: name, cpf, email, created_from, created_to.
  *  POST /api/users - Cadastra novo usuário
  *  PUT /api/users/{id} - Atualiza um usuário
  *  DELETE /api/users/{id} - Remove um usuário
 
- Localidades
+ * Endereços(/api/addresses)
+ *  POST /api/users/{user_id}/addresses - Cadastra um endereço para um usuário
+ *  PUT /api/addresses/{id} - Atualiza um endereço existente.
+ *  DELETE /api/addresses/{id} - Remove um endereço.
+
+ * Perfis  e Localidades
+ *  GET /api/profiles - Lista todos os perfis de acesso disponíveis.
  *  GET /api/states - Lista todos os estados
  *  GET /api/states/{id}/cities - Lista cidades de um estado específico
 
