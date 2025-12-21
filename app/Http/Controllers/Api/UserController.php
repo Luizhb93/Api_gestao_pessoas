@@ -36,7 +36,7 @@ class UserController extends Controller{
 
         return response()->json([
             'message' => 'Usuário atualizado com successo!',
-            'data' => $user->load('profile'),
+            'data' => new UserResource($user->load('profile')),
         ]);
     }
 

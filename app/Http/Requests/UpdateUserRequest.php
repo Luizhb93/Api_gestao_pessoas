@@ -31,6 +31,13 @@ class UpdateUserRequest extends FormRequest
                 'size:11',
                 Rule::unique('users', 'cpf')->ignore($user->id),
             ],
+            'email' => [
+                'required',
+                'email',
+                'max:150',
+                // Ignora o e-mail do próprio usuário na verificação de "unique"
+                Rule::unique('users', 'email')->ignore($user->id),
+            ],
             'profile_id' => 'required|exists:profiles,id',
             'is_active'  => 'sometimes|boolean',
         ];
