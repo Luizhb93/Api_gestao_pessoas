@@ -15,3 +15,4 @@ Route::post('/users/{user}/addresses',[AddressController::class, 'storeForUser']
 
 Route::get('/states', [StateController::class, 'index']);
 Route::get('/states/{state}/cities', [CityController::class, 'getByState']);
+Route::apiResource('/addresses', AddressController::class)->only(['update', 'destroy']);
