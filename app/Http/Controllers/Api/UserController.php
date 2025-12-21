@@ -48,7 +48,7 @@ class UserController extends Controller{
             return response()->json([
                 'message' => 'Nenhum usuário encontrado com os filtros informados.',
                 'data' => []
-            ], 404);
+            ], 200);
         }
 
         return UserResource::collection($users);

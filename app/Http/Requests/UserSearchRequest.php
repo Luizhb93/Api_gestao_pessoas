@@ -25,8 +25,8 @@ class UserSearchRequest extends FormRequest
             'name' => 'nullable|string|max:150',
             'cpf' => 'nullable|string|max:11',
             'email' => 'nullable|string|email|max:150',
-            'created_from' => 'nullable|date',
-            'created_to' => 'nullable|date|after_or_equal:created_from',
+            'created_from' => 'nullable|date_format:Y-m-d',
+            'created_to' => 'nullable|date_format:Y-m-d|after_or_equal:created_from',
         ];
     }
 
