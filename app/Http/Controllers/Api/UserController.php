@@ -9,7 +9,7 @@ use App\Http\Requests\UserSearchRequest;
 use App\Http\Resources\UserResource;
 use App\Models\User;
 use App\Services\UserService;
-use Symfony\Component\HttpFoundation\JsonResponse;
+use Illuminate\Http\JsonResponse;
 
 class UserController extends Controller{
     
