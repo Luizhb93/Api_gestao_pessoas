@@ -3,7 +3,6 @@
 namespace Database\Seeders;
 
 use App\Models\Profile;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class ProfileSeeder extends Seeder
@@ -13,25 +12,15 @@ class ProfileSeeder extends Seeder
      */
     public function run(): void
     {
-        Profile::insert([
-            [
-                'profile_name' => 'ADMIN',
-                'is_active' => true,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'profile_name' => 'USER',
-                'is_active' => true,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'profile_name' => 'MANAGER',
-                'is_active' => true,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-        ]);
+        $profile =[
+            ['profile_name' => 'ADMIN', 'is_active' => true],
+            ['profile_name' => 'USUARIO', 'is_active' => true],
+            ['profile_name' => 'GERENTE', 'is_active' => true],
+            ['profile_name' => 'COORDENADOR', 'is_active' => true],
+        ];
+
+        foreach ($profile as $prof) {
+            Profile::create($prof);
+        }
     }
 }
