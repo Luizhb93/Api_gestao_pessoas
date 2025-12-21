@@ -43,14 +43,6 @@ class UserController extends Controller{
     public function index(UserSearchRequest $request)
     {
         $users = $this->userService->search($request->validated());
-
-        if ($users->isEmpty()) {
-            return response()->json([
-                'message' => 'Nenhum usuário encontrado com os filtros informados.',
-                'data' => []
-            ], 200);
-        }
-
         return UserResource::collection($users);
     }
 

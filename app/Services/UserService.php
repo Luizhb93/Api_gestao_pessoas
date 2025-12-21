@@ -32,7 +32,9 @@ class UserService
             $query->whereDate('created_at', '<=', $filters['created_to']);
         }
 
-        return $query->with(['profile', 'addresses.city.state'])->get();
+        return $query->with(['profile', 'addresses.city.state'])
+                    ->orderBy('name', 'asc')
+                    ->paginate(10);
     }
 
     public function deleteById(int $id): array
