@@ -25,6 +25,8 @@ Copie o arquivo de exemplo e configure suas credenciais de banco de dados:
     cp .env.example .env
 
 Abra o arquivo .env e ajuste as linhas DB_DATABASE, DB_USERNAME e DB_PASSWORD.
+Obs: Criar o banco de dados que vai ser usado porque o laravel não cria o banco.
+Ex: CREATE DATABASE [nome_do_banco_de_dados];
 
 4. Gerar Chave da Aplicação
     php artisan key:generate
